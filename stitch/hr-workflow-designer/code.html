@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workflow Designer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1b1b1d",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#261905",
+                        "tertiary-fixed-dim": "#dbc3a2",
+                        "on-surface-variant": "#44474c",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#c0a989",
+                        "primary-fixed": "#d9e3f7",
+                        "primary-container": "#374151",
+                        "inverse-surface": "#303031",
+                        "on-secondary-fixed": "#001a42",
+                        "surface": "#fbf8fa",
+                        "inverse-primary": "#bdc7db",
+                        "surface-dim": "#dcd9db",
+                        "background": "#fbf8fa",
+                        "secondary-fixed": "#d8e2ff",
+                        "primary": "#212b3a",
+                        "on-tertiary-fixed-variant": "#55442b",
+                        "surface-tint": "#555f70",
+                        "secondary-container": "#2170e4",
+                        "tertiary-container": "#4e3e25",
+                        "surface-bright": "#fbf8fa",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#004395",
+                        "tertiary": "#362811",
+                        "surface-container-high": "#eae7e9",
+                        "surface-container-low": "#f6f3f4",
+                        "on-primary-fixed": "#121c2a",
+                        "surface-container-highest": "#e4e2e3",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#3d4757",
+                        "secondary": "#0058be",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-secondary-container": "#fefcff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#bdc7db",
+                        "tertiary-fixed": "#f8dfbc",
+                        "surface-container": "#f0edee",
+                        "inverse-on-surface": "#f3f0f1",
+                        "outline": "#75777d",
+                        "outline-variant": "#c5c6cc",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#a3adc0",
+                        "surface-variant": "#e4e2e3",
+                        "on-background": "#1b1b1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "container-margin": "32px",
+                        "xl": "48px",
+                        "md": "16px",
+                        "unit": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "mono-ui": ["Space Grotesk"],
+                        "body-base": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "h1": ["Inter"],
+                        "h3": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["13px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "mono-ui": ["13px", { "lineHeight": "1", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-base": ["14px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "h3": ["18px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.015em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F9FAFB; }
+        .node-shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.02), 0 8px 24px rgba(0,0,0,0.04); }
+        .canvas-grid {
+            background-size: 20px 20px;
+            background-image: radial-gradient(circle, #E5E7EB 1px, rgba(0, 0, 0, 0) 1px);
+        }
+        .bezier-line {
+            fill: none;
+            stroke: #D1D5DB;
+            stroke-width: 2;
+        }
+        .bezier-line-active {
+            fill: none;
+            stroke: #3B82F6;
+            stroke-width: 2;
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-base antialiased h-screen flex flex-col overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest text-on-surface font-body-sm antialiased docked full-width top-0 border-b border-surface-variant shadow-sm flex justify-between items-center h-[64px] px-[24px] w-full z-20 relative">
+<div class="text-[18px] font-semibold text-on-surface">Workflow Designer</div>
+<div class="flex items-center gap-[16px]">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 ease-in-out px-[16px] py-[8px] rounded border border-outline-variant font-medium">Export JSON</button>
+<button class="bg-primary text-on-primary hover:opacity-90 transition-colors duration-200 ease-in-out px-[16px] py-[8px] rounded font-medium">Test Workflow</button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden relative">
+<!-- SideNavBar (Left Palette) -->
+<nav class="bg-surface-container-low text-on-surface font-label-caps uppercase font-semibold fixed left-0 top-[64px] h-[calc(100vh-64px)] w-[240px] border-r border-surface-variant flat no shadows flex flex-col gap-[8px] p-[16px] z-10">
+<div class="mb-[16px]">
+<h3 class="font-h3 text-on-surface mb-[4px]">Components</h3>
+<p class="font-body-sm text-on-surface-variant normal-case font-normal">Node Palette</p>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-highest hover:translate-x-1 transition-transform cursor-grab active:cursor-grabbing flex items-center gap-[12px] p-[8px] rounded-lg w-full text-left">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+<span>Start</span>
+</button>
+<button class="bg-surface-container-lowest text-on-surface shadow-sm rounded-lg border border-surface-variant cursor-grab active:cursor-grabbing flex items-center gap-[12px] p-[8px] w-full text-left">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span>Task</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-highest hover:translate-x-1 transition-transform cursor-grab active:cursor-grabbing flex items-center gap-[12px] p-[8px] rounded-lg w-full text-left">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Approval</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-highest hover:translate-x-1 transition-transform cursor-grab active:cursor-grabbing flex items-center gap-[12px] p-[8px] rounded-lg w-full text-left">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+<span>Automated</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-highest hover:translate-x-1 transition-transform cursor-grab active:cursor-grabbing flex items-center gap-[12px] p-[8px] rounded-lg w-full text-left">
+<span class="material-symbols-outlined text-[20px]">stop</span>
+<span>End</span>
+</button>
+</nav>
+<!-- Center Canvas -->
+<main class="flex-1 ml-[240px] mr-[280px] bg-background canvas-grid relative overflow-auto">
+<!-- Connection Lines SVG overlay -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 1;">
+<path class="bezier-line" d="M 280 200 C 350 200, 350 300, 420 300"></path>
+<path class="bezier-line-active" d="M 620 300 C 690 300, 690 200, 760 200"></path>
+</svg>
+<!-- Nodes -->
+<div class="absolute" style="left: 80px; top: 160px; z-index: 2;">
+<div class="bg-surface-container-lowest rounded-[12px] w-[200px] node-shadow border-l-[4px] border-[#10B981] overflow-hidden flex flex-col">
+<div class="p-[12px] border-b border-surface-variant flex items-center gap-[8px]">
+<div class="w-[24px] h-[24px] rounded-full bg-[#D1FAE5] flex items-center justify-center text-[#059669]">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+</div>
+<span class="font-body-sm font-semibold text-on-surface">Employee Onboarding</span>
+</div>
+<div class="p-[12px] font-body-sm text-on-surface-variant">
+                        Trigger: New Hire Added
+                    </div>
+</div>
+</div>
+<div class="absolute" style="left: 420px; top: 260px; z-index: 2;">
+<div class="bg-surface-container-lowest rounded-[12px] w-[200px] node-shadow border-l-[4px] border-[#3B82F6] overflow-hidden flex flex-col ring-2 ring-[#3B82F6] ring-offset-2">
+<div class="p-[12px] border-b border-surface-variant flex items-center gap-[8px]">
+<div class="w-[24px] h-[24px] rounded-full bg-[#DBEAFE] flex items-center justify-center text-[#2563EB]">
+<span class="material-symbols-outlined text-[14px]">assignment</span>
+</div>
+<span class="font-body-sm font-semibold text-on-surface">Setup Workstation</span>
+</div>
+<div class="p-[12px] font-body-sm text-on-surface-variant">
+                        Assignee: IT Support
+                    </div>
+</div>
+</div>
+<div class="absolute" style="left: 760px; top: 160px; z-index: 2;">
+<div class="bg-surface-container-lowest rounded-[12px] w-[200px] node-shadow border-l-[4px] border-[#F59E0B] overflow-hidden flex flex-col">
+<div class="p-[12px] border-b border-surface-variant flex items-center gap-[8px]">
+<div class="w-[24px] h-[24px] rounded-full bg-[#FEF3C7] flex items-center justify-center text-[#D97706]">
+<span class="material-symbols-outlined text-[14px]">fact_check</span>
+</div>
+<span class="font-body-sm font-semibold text-on-surface">Manager Review</span>
+</div>
+<div class="p-[12px] font-body-sm text-on-surface-variant">
+                        Requires: Approval
+                    </div>
+</div>
+</div>
+<!-- Mini-map -->
+<div class="fixed bottom-[112px] right-[300px] w-[120px] h-[80px] bg-surface-container-lowest rounded-[16px] node-shadow border border-surface-variant z-10 p-[8px] flex items-center justify-center opacity-80">
+<div class="w-[80%] h-[60%] border border-outline-variant rounded relative">
+<div class="absolute w-[8px] h-[6px] bg-[#10B981] rounded-[1px] top-[20%] left-[10%]"></div>
+<div class="absolute w-[8px] h-[6px] bg-[#3B82F6] rounded-[1px] top-[50%] left-[45%] ring-[1px] ring-offset-[1px] ring-[#3B82F6]"></div>
+<div class="absolute w-[8px] h-[6px] bg-[#F59E0B] rounded-[1px] top-[20%] left-[80%]"></div>
+</div>
+</div>
+</main>
+<!-- SideNavBar (Right Configuration Panel) -->
+<aside class="bg-surface-container-low text-on-surface font-body-sm fixed right-0 top-[64px] h-[calc(100vh-64px)] w-[280px] border-l border-surface-variant flat no shadows flex flex-col p-[24px] z-10 overflow-y-auto">
+<div class="mb-[24px] flex items-center justify-between">
+<div>
+<h3 class="font-h3 text-on-surface mb-[4px]">Configuration</h3>
+<p class="font-body-sm text-on-surface-variant">Node Settings</p>
+</div>
+<div class="w-[32px] h-[32px] rounded-full bg-[#DBEAFE] flex items-center justify-center text-[#2563EB]">
+<span class="material-symbols-outlined text-[18px]">assignment</span>
+</div>
+</div>
+<form class="flex flex-col gap-[20px]">
+<div class="flex flex-col gap-[8px]">
+<label class="font-label-caps text-on-surface-variant uppercase">Title</label>
+<input class="w-full bg-surface-container-lowest border border-surface-variant rounded px-[12px] py-[8px] font-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" type="text" value="Setup Workstation"/>
+</div>
+<div class="flex flex-col gap-[8px]">
+<label class="font-label-caps text-on-surface-variant uppercase">Assignee</label>
+<select class="w-full bg-surface-container-lowest border border-surface-variant rounded px-[12px] py-[8px] font-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%24%2024%22%20fill%3D%22none%22%20stroke%3D%22%236B7280%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:right_8px_center] pr-[32px]">
+<option>IT Support</option>
+<option>HR Dept</option>
+<option>Direct Manager</option>
+</select>
+</div>
+<div class="flex flex-col gap-[8px]">
+<label class="font-label-caps text-on-surface-variant uppercase">Due Date</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-surface-variant rounded px-[12px] py-[8px] font-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary pl-[36px]" type="text" value="Start Date + 2 Days"/>
+<span class="material-symbols-outlined absolute left-[10px] top-[50%] -translate-y-[50%] text-on-surface-variant text-[18px]">calendar_today</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-[12px] border-t border-surface-variant">
+<label class="font-body-sm text-on-surface font-medium">Notify Manager</label>
+<button class="w-[36px] h-[20px] bg-primary rounded-full relative transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+<span class="translate-x-[18px] inline-block w-[16px] h-[16px] transform bg-white rounded-full transition duration-200 ease-in-out mt-[2px] ml-[2px]"></span>
+</button>
+</div>
+<div class="flex flex-col gap-[8px] mt-[16px]">
+<label class="font-label-caps text-on-surface-variant uppercase">Description Notes</label>
+<textarea class="w-full bg-surface-container-lowest border border-surface-variant rounded px-[12px] py-[8px] font-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none" rows="4">Ensure laptop is provisioned with required software stack and building access card is printed.</textarea>
+</div>
+</form>
+</aside>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest text-on-surface font-body-sm font-medium fixed bottom-0 left-[240px] right-[280px] h-[64px] border-t border-surface-variant shadow-[0_-4px_12px_rgba(0,0,0,0.05)] flex items-center justify-start px-[32px] gap-[48px] z-20">
+<div class="text-on-surface-variant font-mono-ui text-[11px] uppercase tracking-wider">Simulation Timeline</div>
+<div class="flex gap-[32px]">
+<a class="text-secondary hover:bg-surface-container-low transition-colors px-[12px] py-[6px] rounded scale-95 active:scale-100 flex items-center gap-[8px]" href="#">
+<div class="w-[6px] h-[6px] rounded-full bg-secondary"></div>
+                Step 1: Start
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-[12px] py-[6px] rounded scale-95 active:scale-100 flex items-center gap-[8px]" href="#">
+<div class="w-[6px] h-[6px] rounded-full bg-outline-variant"></div>
+                Step 2: Task
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-[12px] py-[6px] rounded scale-95 active:scale-100 flex items-center gap-[8px]" href="#">
+<div class="w-[6px] h-[6px] rounded-full bg-outline-variant"></div>
+                Step 3: Approval
+            </a>
+</div>
+</footer>
+</body></html>
